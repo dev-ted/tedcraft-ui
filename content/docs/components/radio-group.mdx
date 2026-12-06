@@ -1,0 +1,103 @@
+---
+title: Radio Group
+description: Pick exactly one option from a short list.
+---
+
+<ComponentPreview name="radio-group-demo" />
+
+Behaviour comes from UI SDK's `RadioGroup` and `Radio` (`@ui-sdk/react/radio`). Each radio is a button with the `radio` role, the group has one tab stop, and arrow keys move between options. A hidden native radio takes part in forms.
+
+<Callout title="Depends on a UI SDK beta API" type="warn">
+  This component uses `@ui-sdk/react/radio` at `0.1.0-beta.24`. UI SDK marks RadioGroup and Radio as stable, but the package is in beta, so keep the pinned version.
+</Callout>
+
+## Installation
+
+```bash
+npx shadcn@latest add @tedcraft/radio-group
+```
+
+Or by URL:
+
+```bash
+npx shadcn@latest add https://ui.frontendted.co.za/r/radio-group.json
+```
+
+## Usage
+
+```tsx
+import { FieldLegend, FieldSet } from "@/components/ui/field"
+import { Label } from "@/components/ui/label"
+import { Radio, RadioGroup } from "@/components/ui/radio-group"
+
+export function Example() {
+  return (
+    <FieldSet>
+      <FieldLegend>Density</FieldLegend>
+      <RadioGroup name="density" defaultValue="comfortable">
+        <Label>
+          <Radio value="compact" />
+          Compact
+        </Label>
+        <Label>
+          <Radio value="comfortable" />
+          Comfortable
+        </Label>
+      </RadioGroup>
+    </FieldSet>
+  )
+}
+```
+
+Name the group with a `FieldLegend`, `aria-label` or `aria-labelledby`. For more than about seven options, use a select instead.
+
+## Examples
+
+### With descriptions
+
+Wrap each radio in a horizontal [Field](/docs/components/field) to give it a label and a description.
+
+<ComponentPreview name="radio-group-description" />
+
+### Disabled option
+
+Arrow keys skip a disabled radio. Disable the whole group with `disabled` on `RadioGroup` or a surrounding `FieldSet`.
+
+<ComponentPreview name="radio-group-disabled" />
+
+## Props
+
+<TypeTable
+  type={{
+    value: { type: "string | null", description: "The checked radio's value, for a controlled group." },
+    defaultValue: { type: "string | null", description: "The radio checked at first. A form reset returns here." },
+    onValueChange: { type: "(value, details) => void", description: "Runs when the checked radio changes. details.cancel() stops it." },
+    name: { type: "string", description: "The name the value submits under." },
+    required: { type: "boolean", description: "Blocks form submission until a radio is checked." },
+    disabled: { type: "boolean", description: "Disables every radio in the group." },
+    readOnly: { type: "boolean", description: "Arrow keys still move focus, but nothing changes." },
+    loop: { type: "boolean", description: "Whether arrow keys wrap from the last radio to the first." },
+  }}
+/>
+
+`Radio` takes `value` (required) and `disabled`.
+
+## Styling
+
+| Attribute | On | When |
+| --- | --- | --- |
+| `data-slot` | Every part | `radio-group`, `radio`, `radio-indicator` |
+| `data-checked` / `data-unchecked` | Radio, indicator | Checked state |
+| `data-disabled`, `data-readonly`, `data-required` | Every part | Matching prop, or a disabled field set |
+
+The checked ring and dot are `primary`, not `brand`, so the checked state is at least 3:1 against the page. Radios stay round whatever the theme's radii, because the circle is how people recognise a single choice.
+
+Tokens used: `input`, `background`, `primary`, `ring`, `destructive`, `--duration-fast`, `--ease-out`.
+
+## Accessibility
+
+- **Keyboard:** Tab moves into the group, onto the checked radio or the first enabled one, and Tab again leaves it. Arrow keys move to the next or previous radio and check it, skipping disabled ones. Space checks the focused radio. Enter submits the form.
+- **Focus:** A 2px `--ring` with a 2px offset shows on keyboard focus only.
+- **ARIA:** `role="radiogroup"` on the group and `role="radio"` with `aria-checked` on each option. The group is named by its legend or label, and each radio by its own label.
+- **Target size:** The circle is 18px. Pressing the label checks the radio too, so always give each one a visible label.
+- **Motion:** The dot scales in over `--duration-fast`, and turns off when the user prefers reduced motion.

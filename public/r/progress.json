@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress",
+  "title": "Progress",
+  "description": "Shows how far a task has come, or that it's under way. Behaviour from UI SDK (beta).",
+  "dependencies": [
+    "@ui-sdk/react@0.1.0-beta.24",
+    "@ui-sdk/core@0.1.0-beta.24"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/tedcraft/progress/progress.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport {\n  Progress as ProgressPrimitive,\n  ProgressIndicator,\n  ProgressLabel as ProgressLabelPrimitive,\n  ProgressTrack,\n  ProgressValue as ProgressValuePrimitive,\n} from \"@ui-sdk/react/progress\"\n\nimport { cn } from \"@/lib/utils\"\n\n/*\n  Behaviour comes from UI SDK (@ui-sdk/react/progress, beta). Pin the version:\n  the API may change before GA.\n  Styling only uses semantic tokens from the theme, so swapping the theme restyles it.\n  The bar is the brand fill (teal in Interflect). Teal is 2.5:1 against the page, so\n  show the value as text too (ProgressValue or the label) rather than relying on the bar.\n*/\n\ntype ClassName<State> = string | ((state: State) => string | undefined) | undefined\n\nfunction withBase<State>(base: string, className: ClassName<State>) {\n  return typeof className === \"function\"\n    ? (state: State) => cn(base, className(state))\n    : cn(base, className)\n}\n\ntype ProgressProps = Omit<React.ComponentProps<typeof ProgressPrimitive>, \"children\"> & {\n  children?: React.ReactNode\n}\n\n/** The root. Put ProgressLabel and ProgressValue inside it; the bar is drawn after them. UI SDK sets the fill width. */\nfunction Progress({ className, children, ...props }: ProgressProps) {\n  return (\n    <ProgressPrimitive\n      className={withBase(\n        \"grid w-full grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2\",\n        className\n      )}\n      {...props}\n    >\n      {children}\n      <ProgressTrack className=\"col-span-2 h-2 w-full overflow-hidden rounded-button bg-muted\">\n        <ProgressIndicator\n          className={cn(\n            \"h-full rounded-button bg-brand\",\n            \"transition-[width] duration-(--duration-slow) ease-out\",\n            \"data-indeterminate:w-full data-indeterminate:animate-pulse motion-reduce:data-indeterminate:animate-none\"\n          )}\n        />\n      </ProgressTrack>\n    </ProgressPrimitive>\n  )\n}\n\ntype ProgressLabelProps = React.ComponentProps<typeof ProgressLabelPrimitive>\n\nfunction ProgressLabel({ className, ...props }: ProgressLabelProps) {\n  return (\n    <ProgressLabelPrimitive\n      className={withBase(\"text-sm leading-5 font-medium text-foreground\", className)}\n      {...props}\n    />\n  )\n}\n\ntype ProgressValueProps = React.ComponentProps<typeof ProgressValuePrimitive>\n\nfunction ProgressValue({ className, ...props }: ProgressValueProps) {\n  return (\n    <ProgressValuePrimitive\n      className={withBase(\n        \"col-start-2 justify-self-end font-mono text-sm leading-5 text-muted-foreground tabular-nums\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Progress, ProgressLabel, ProgressValue }\nexport type { ProgressProps, ProgressLabelProps, ProgressValueProps }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-group",
+  "title": "Radio Group",
+  "description": "Pick one option from a set, with arrow key navigation. Behaviour from UI SDK (beta).",
+  "dependencies": [
+    "@ui-sdk/react@0.1.0-beta.24",
+    "@ui-sdk/core@0.1.0-beta.24"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/tedcraft/radio-group/radio-group.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport {\n  Radio as RadioPrimitive,\n  RadioGroup as RadioGroupPrimitive,\n  RadioIndicator,\n} from \"@ui-sdk/react/radio\"\n\nimport { cn } from \"@/lib/utils\"\n\n/*\n  Behaviour comes from UI SDK (@ui-sdk/react/radio, beta). Pin the version:\n  the API may change before GA.\n  Styling only uses semantic tokens from the theme, so swapping the theme restyles it.\n  The checked ring and dot are primary, not brand: a state change needs 3:1 against\n  the page, and a light teal fill doesn't reach it.\n*/\n\ntype ClassName<State> = string | ((state: State) => string | undefined) | undefined\n\nfunction withBase<State>(base: string, className: ClassName<State>) {\n  return typeof className === \"function\"\n    ? (state: State) => cn(base, className(state))\n    : cn(base, className)\n}\n\ntype RadioGroupProps = React.ComponentProps<typeof RadioGroupPrimitive>\n\nfunction RadioGroup({ className, ...props }: RadioGroupProps) {\n  return (\n    <RadioGroupPrimitive\n      className={withBase(\"flex flex-col gap-3\", className)}\n      {...props}\n    />\n  )\n}\n\ntype RadioProps = React.ComponentProps<typeof RadioPrimitive>\n\nfunction Radio({ className, ...props }: RadioProps) {\n  return (\n    <RadioPrimitive\n      className={withBase(\n        cn(\n          // Radios are circles by convention, whatever the theme's radii\n          \"peer inline-flex size-4.5 shrink-0 items-center justify-center rounded-full border border-input bg-background\",\n          \"transition-[border-color,box-shadow] duration-(--duration-fast) ease-out\",\n          \"outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background\",\n          \"data-checked:border-primary\",\n          \"aria-invalid:border-destructive\",\n          \"data-disabled:cursor-not-allowed data-disabled:opacity-50\"\n        ),\n        className\n      )}\n      {...props}\n    >\n      <RadioIndicator\n        className={cn(\n          \"block size-2 rounded-full bg-primary\",\n          \"transition-[opacity,scale] duration-(--duration-fast) ease-out\",\n          \"data-starting-style:scale-0 data-starting-style:opacity-0 data-ending-style:scale-0 data-ending-style:opacity-0\"\n        )}\n      />\n    </RadioPrimitive>\n  )\n}\n\nexport { RadioGroup, Radio }\nexport type { RadioGroupProps, RadioProps }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

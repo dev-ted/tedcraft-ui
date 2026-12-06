@@ -1,0 +1,89 @@
+---
+title: Progress
+description: Shows how far a task has come, or that it's under way.
+---
+
+<ComponentPreview name="progress-demo" />
+
+Behaviour comes from UI SDK's Progress (`@ui-sdk/react/progress`). It renders a `progressbar`, sets the fill width from the value, formats the value for screen readers, and hides the visible value from them so it isn't read twice.
+
+<Callout title="Depends on a UI SDK beta API" type="warn">
+  This component uses `@ui-sdk/react/progress` at `0.1.0-beta.24`. UI SDK marks Progress as stable, but the package is in beta, so keep the pinned version.
+</Callout>
+
+## Installation
+
+```bash
+npx shadcn@latest add @tedcraft/progress
+```
+
+Or by URL:
+
+```bash
+npx shadcn@latest add https://ui.frontendted.co.za/r/progress.json
+```
+
+## Usage
+
+```tsx
+import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress"
+
+export function Example() {
+  return (
+    <Progress value={60}>
+      <ProgressLabel>Exporting tokens</ProgressLabel>
+      <ProgressValue />
+    </Progress>
+  )
+}
+```
+
+The label and value sit on one line and the bar is drawn below them. Without a visible label, set `aria-label` on `Progress`.
+
+## Examples
+
+### Steps
+
+Use `min`, `max` and `getValueLabel` for counts like lessons or files. Pass a function to `ProgressValue` to word the visible value. Function props only work in a client component, so add `"use client"` to that file.
+
+<ComponentPreview name="progress-steps" />
+
+### Indeterminate
+
+Pass `value={null}` while the task is under way but you can't tell how far. The bar pulses, and stays still when the user prefers reduced motion.
+
+<ComponentPreview name="progress-indeterminate" />
+
+## Props
+
+<TypeTable
+  type={{
+    value: { type: "number | null", description: "How far the task has come. null means under way, amount unknown." },
+    min: { type: "number", default: "0", description: "The lowest value." },
+    max: { type: "number", default: "100", description: "The highest value." },
+    format: { type: "Intl.NumberFormatOptions | (value) => string", description: "How the value reads, for screen readers and ProgressValue." },
+    getValueLabel: { type: "(value, details) => string", description: 'What screen readers hear, when the number says too little, like "Lesson 2 of 6".' },
+    locale: { type: "string", description: "The locale for formatting. Defaults to the page's lang." },
+  }}
+/>
+
+## Styling
+
+| Attribute | When |
+| --- | --- |
+| `data-slot` | `progress`, `progress-label`, `progress-value`, `progress-track`, `progress-indicator` |
+| `data-progressing` | While the value is below `max` |
+| `data-complete` | Once the value reaches `max` |
+| `data-indeterminate` | While the value is `null` |
+
+The fill is `brand`, which is Interflect's teal, as the brand guide asks for progress. Teal is 2.5:1 against the page, so always show the value as text too, with `ProgressValue` or in the label. The value uses the mono font, as the brand does for measurements.
+
+Tokens used: `muted`, `brand`, `foreground`, `muted-foreground`, `--font-mono`, `--radius-button`, `--duration-slow`, `--ease-out`.
+
+## Accessibility
+
+- **Keyboard:** Progress isn't interactive and isn't focusable.
+- **ARIA:** `role="progressbar"` with `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and `aria-valuetext` from `format` or `getValueLabel`. `ProgressLabel` names it. While indeterminate, `aria-valuenow` is left out so screen readers don't announce a number.
+- **Announcements:** A progressbar isn't a live region, so screen readers don't announce each change. When the task finishes, tell people in a status message, such as a toast or a `role="status"` line.
+- **Contrast:** The value is shown as text, so the light teal fill is decoration, not the only way to read progress.
+- **Motion:** The fill eases over `--duration-slow` (250ms). The indeterminate pulse and the transition turn off when the user prefers reduced motion.

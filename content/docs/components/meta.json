@@ -1,4 +1,4 @@
 {
   "title": "Components",
-  "pages": ["button", "checkbox", "field", "input", "label", "switch"]
+  "pages": ["badge", "button", "card", "checkbox", "field", "input", "label", "progress", "radio-group", "switch", "textarea"]
 }
