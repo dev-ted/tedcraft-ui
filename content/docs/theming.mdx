@@ -1,0 +1,58 @@
+---
+title: Theming
+description: How TedCraft UI uses CSS variables, and how to swap the Interflect theme.
+---
+
+Every component reads its look from CSS variables. The theme is one CSS file that sets them. Change that file, or replace it, and everything restyles.
+
+## The rules components follow
+
+- Only semantic tokens: `bg-primary`, `border-input`, `text-muted-foreground`, `ring-ring`.
+- Shape and motion are tokens too: `rounded-button`, `rounded-field`, `rounded-card`, `ease-out`, `duration-(--duration-fast)`, `scale-(--press-scale)`.
+- No hex values, font names or fixed radii inside a component.
+
+## Variables
+
+TedCraft keeps shadcn's names, so shadcn themes and tools like tweakcn work. It adds a few extras.
+
+| Variable | Used for |
+| --- | --- |
+| `--background`, `--foreground` | Page surface and text |
+| `--primary`, `--primary-foreground` | The main action and its text |
+| `--secondary`, `--muted`, `--accent` | Neutral surfaces. `--accent` is a hover surface, not a brand colour |
+| `--muted-foreground` | Secondary text |
+| `--border`, `--input`, `--ring` | Lines, field borders, focus rings |
+| `--destructive`, `--success`, `--warning` | Status |
+| `--brand` | TedCraft extra. Brand fills such as progress. Never text |
+| `--brand-foreground` | TedCraft extra. Brand-coloured text such as links |
+| `--highlight` | TedCraft extra. Rare highlights |
+| `--radius`, `--radius-button`, `--radius-field`, `--radius-card` | Corners |
+| `--font-sans`, `--font-mono` | Fonts |
+| `--ease-out`, `--ease-in-out`, `--duration-fast`, `--duration-base`, `--duration-slow` | Motion |
+| `--press-scale`, `--popover-scale` | Press and popover scale |
+
+Durations and scales drop to `0ms` and `1` when the user prefers reduced motion.
+
+## Make the buttons square
+
+Shape is a variable, so this is a one-line change in your global CSS:
+
+```css
+:root {
+  --radius-button: 6px;
+}
+```
+
+## Use a shadcn theme
+
+Paste any shadcn theme (for example from tweakcn) into your global CSS. It sets the shared variables. Keep the TedCraft extras (`--brand`, `--brand-foreground`, `--highlight`, the radius, font and motion variables) from the Interflect theme, or set your own.
+
+## Interflect
+
+The default theme is Teddy's Interflect brand: ink and paper neutrals, a reflect teal for focus and fills, and coral for rare highlights. Install it with:
+
+```bash
+npx shadcn@latest add @tedcraft/theme-interflect
+```
+
+The source lives in `registry/themes/interflect.css` in the repo.

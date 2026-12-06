@@ -1,0 +1,149 @@
+---
+title: Button
+description: Runs an action, shows that it's working, and stays reachable when disabled.
+---
+
+<ComponentPreview name="button-demo" />
+
+Behaviour comes from UI SDK's `Button` (`@ui-sdk/react/button`). It renders a native `<button>`, stays pending while an async action runs, announces slow actions to screen readers, and can render a link.
+
+<Callout title="Depends on a UI SDK beta API" type="warn">
+  This component uses `@ui-sdk/react/button` at `0.1.0-beta.24`. UI SDK marks Button as stable, but the package is in beta, so keep the pinned version.
+</Callout>
+
+## Installation
+
+```bash
+npx shadcn@latest add @tedcraft/button
+```
+
+Or by URL:
+
+```bash
+npx shadcn@latest add https://ui.frontendted.co.za/r/button.json
+```
+
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/button"
+
+export function Example() {
+  return <Button onClick={() => save()}>Save changes</Button>
+}
+```
+
+Use one primary (`default`) button per view. Pick `secondary`, `outline` or `ghost` for the rest.
+
+## Examples
+
+### Variants
+
+<ComponentPreview name="button-variants" />
+
+### Sizes
+
+Icon-only buttons need an `aria-label`.
+
+<ComponentPreview name="button-sizes" />
+
+### Pending
+
+Return a Promise from `onClick`. The button stays pending until it settles, ignores further presses, and keeps focus. Mark content with `data-show="idle"` or `data-show="pending"` to swap it while it waits.
+
+<ComponentPreview name="button-pending" />
+
+```tsx
+<Button onClick={() => save()} pendingAnnouncement="Saving">
+  <ArrowDownToLineIcon data-show="idle" aria-hidden="true" />
+  <LoaderCircleIcon data-show="pending" aria-hidden="true" />
+  Save changes
+</Button>
+```
+
+### Disabled but focusable
+
+`focusableWhenDisabled` keeps the button in the tab order with `aria-disabled`, so you can explain why it is unavailable.
+
+<ComponentPreview name="button-disabled" />
+
+```tsx
+<Button disabled focusableWhenDisabled aria-describedby="publish-hint">
+  Publish
+</Button>
+<p id="publish-hint">Add a title to publish.</p>
+```
+
+### As a link
+
+Pass a link to `render`. It keeps its `href` and link semantics.
+
+<ComponentPreview name="button-link" />
+
+```tsx
+<Button variant="outline" render={<Link href="/docs" />}>
+  Read the docs
+</Button>
+```
+
+## Props
+
+Button accepts every native `<button>` prop, UI SDK's Button options, and two styling props.
+
+<TypeTable
+  type={{
+    variant: {
+      type: '"default" | "secondary" | "outline" | "ghost" | "destructive" | "link"',
+      default: '"default"',
+      description: "Visual style. Use default for the one primary action in a view.",
+    },
+    size: {
+      type: '"sm" | "default" | "lg" | "icon" | "icon-sm" | "icon-lg"',
+      default: '"default"',
+      description: "Height and padding. Icon sizes are square.",
+    },
+    onClick: {
+      type: "(event, { source }) => unknown",
+      description: "Runs on press. Return a Promise to keep the button pending until it settles.",
+    },
+    pendingAnnouncement: {
+      type: "string",
+      default: '"Loading"',
+      description: "What screen readers hear after the button has been pending for a second. An empty string says nothing.",
+    },
+    disabled: {
+      type: "boolean",
+      description: "Stops presses and removes the button from the tab order.",
+    },
+    focusableWhenDisabled: {
+      type: "boolean",
+      description: "Keeps a disabled button focusable, using aria-disabled instead.",
+    },
+    render: {
+      type: "ReactElement | (props, state) => ReactElement",
+      description: "Renders your own element, such as a link.",
+    },
+    type: {
+      type: '"button" | "submit" | "reset"',
+      default: '"button"',
+      description: "What the button does in a form.",
+    },
+  }}
+/>
+
+## Styling
+
+| Attribute | When |
+| --- | --- |
+| `data-slot="button"` | Always |
+| `data-pending` | While the Promise from `onClick` is running |
+| `data-disabled` | When disabled |
+
+Tokens used: `primary`, `secondary`, `accent`, `input`, `destructive`, `brand-foreground`, `ring`, `--radius-button`, `--duration-fast`, `--ease-out`, `--press-scale`.
+
+## Accessibility
+
+- **Keyboard:** Enter and Space press a button. A button rendered as a link responds to Enter.
+- **Focus:** A visible ring in `--ring` with a 2px offset shows on keyboard focus only. A disabled button leaves the tab order unless `focusableWhenDisabled` is set. A pending button keeps focus.
+- **ARIA:** While pending, the button sets `aria-busy="true"` and `aria-disabled="true"`, and after one second announces `pendingAnnouncement` through a polite live region. Icon-only buttons need an `aria-label`. Keep the visible label the same while pending and change only the icon, so the accessible name always matches the text on screen.
+- **Motion:** The press scale and colour transitions turn off when the user prefers reduced motion.

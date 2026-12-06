@@ -1,0 +1,23 @@
+/*
+  The default theme. Swap this import for any other theme file to restyle the docs and every component.
+  It comes first because it starts with the font @import, which must precede every other rule.
+*/
+@import '../registry/themes/interflect.css';
+/* UI SDK layer next, so its behaviour CSS sits below every other layer (beta: @ui-sdk/core 0.1.0-beta.24) */
+@import '@ui-sdk/core/layer.css';
+@import 'tailwindcss';
+/* Fumadocs reads shadcn variable names, so the docs chrome follows the active theme too */
+@import 'fumadocs-ui/css/shadcn.css';
+@import 'fumadocs-ui/css/preset.css';
+
+/* Tailwind needs to see the registry source to generate component classes */
+@source '../registry';
+
+html {
+  scrollbar-gutter: stable;
+}
+
+html > body[data-scroll-locked] {
+  margin-right: 0px !important;
+  --removed-body-scroll-bar-size: 0px !important;
+}
