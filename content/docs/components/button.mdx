@@ -33,7 +33,7 @@ export function Example() {
 }
 ```
 
-Use one primary (`default`) button per view. Pick `secondary`, `outline` or `ghost` for the rest.
+Use one primary (`default`) button per view. Pick `secondary`, `outline` or `ghost` for the rest. Keep `accent` for a rare, brand-led action, and don't pair it with a primary button.
 
 ## Examples
 
@@ -93,7 +93,7 @@ Button accepts every native `<button>` prop, UI SDK's Button options, and two st
 <TypeTable
   type={{
     variant: {
-      type: '"default" | "secondary" | "outline" | "ghost" | "destructive" | "link"',
+      type: '"default" | "secondary" | "outline" | "ghost" | "accent" | "destructive" | "link"',
       default: '"default"',
       description: "Visual style. Use default for the one primary action in a view.",
     },
@@ -139,11 +139,11 @@ Button accepts every native `<button>` prop, UI SDK's Button options, and two st
 | `data-pending` | While the Promise from `onClick` is running |
 | `data-disabled` | When disabled |
 
-Tokens used: `primary`, `secondary`, `accent`, `input`, `destructive`, `brand-foreground`, `ring`, `--radius-button`, `--duration-fast`, `--ease-out`, `--press-scale`.
+Tokens used: `primary`, `secondary`, `accent`, `input`, `destructive`, `brand`, `brand-foreground`, `brand-text`, `ring`, `--radius-button`, `--duration-fast`, `--ease-out`, `--press-scale`.
 
 ## Accessibility
 
 - **Keyboard:** Enter and Space press a button. A button rendered as a link responds to Enter.
-- **Focus:** A visible ring in `--ring` with a 2px offset shows on keyboard focus only. A disabled button leaves the tab order unless `focusableWhenDisabled` is set. A pending button keeps focus.
+- **Focus:** A visible ring in `--ring` (at least 3:1 against the background in Interflect) with a 2px offset shows on keyboard focus only. A disabled button leaves the tab order unless `focusableWhenDisabled` is set. A pending button keeps focus.
 - **ARIA:** While pending, the button sets `aria-busy="true"` and `aria-disabled="true"`, and after one second announces `pendingAnnouncement` through a polite live region. Icon-only buttons need an `aria-label`. Keep the visible label the same while pending and change only the icon, so the accessible name always matches the text on screen.
 - **Motion:** The press scale and colour transitions turn off when the user prefers reduced motion.

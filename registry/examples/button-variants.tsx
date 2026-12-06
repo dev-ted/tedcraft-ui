@@ -7,6 +7,7 @@ export default function ButtonVariants() {
       <Button variant="secondary">Secondary</Button>
       <Button variant="outline">Outline</Button>
       <Button variant="ghost">Ghost</Button>
+      <Button variant="accent">Accent</Button>
       <Button variant="destructive">Delete</Button>
       <Button variant="link">Link</Button>
     </div>
