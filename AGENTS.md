@@ -16,7 +16,7 @@ TedCraft UI is a shadcn-style React component library. Components are copied int
 
 ## Rules
 - Components use semantic tokens only (`bg-primary`, `text-muted-foreground`, `rounded-button`, `duration-(--duration-fast)`). Never hex values, font names or fixed radii.
-- Keep shadcn variable names. TedCraft extras: `--brand` (teal fill, never text), `--brand-foreground` (teal text), `--highlight` (coral, at most once per screen), `--success`, `--warning`, radius, font and motion variables.
+- Keep shadcn variable names. TedCraft extras: `--brand` (teal fill, never text), `--brand-foreground` (text on a teal fill), `--brand-text` (teal text, for links), `--highlight` (coral, at most once per screen), `--success`, `--warning`, radius, font and motion variables.
 - UI motion 150-250ms, using the duration and easing tokens. Respect reduced motion.
 - Every new component ships with: the component file, its `registry.json` entry (pin `@ui-sdk/*` versions), a docs page with a live preview, and an accessibility section (keyboard, focus, ARIA).
 

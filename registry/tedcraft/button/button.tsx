@@ -35,7 +35,9 @@ const buttonVariants = cva(
           "text-foreground not-data-disabled:hover:bg-accent not-data-disabled:hover:text-accent-foreground",
         destructive:
           "border border-destructive/40 bg-background text-destructive not-data-disabled:hover:bg-destructive/10",
-        link: "rounded-none text-brand-foreground underline-offset-4 not-data-disabled:hover:underline",
+        accent:
+          "bg-brand text-brand-foreground not-data-disabled:hover:bg-brand/90",
+        link: "rounded-none text-brand-text underline-offset-4 not-data-disabled:hover:underline",
       },
       size: {
         sm: "h-8 px-3.5 text-sm has-[>svg]:px-3",

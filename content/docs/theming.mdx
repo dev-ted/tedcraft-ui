@@ -21,10 +21,12 @@ TedCraft keeps shadcn's names, so shadcn themes and tools like tweakcn work. It 
 | `--primary`, `--primary-foreground` | The main action and its text |
 | `--secondary`, `--muted`, `--accent` | Neutral surfaces. `--accent` is a hover surface, not a brand colour |
 | `--muted-foreground` | Secondary text |
-| `--border`, `--input`, `--ring` | Lines, field borders, focus rings |
+| `--border` | Dividers and decorative lines |
+| `--input`, `--ring` | Field and control borders, focus rings. Keep both at 3:1 or more against the background |
 | `--destructive`, `--success`, `--warning` | Status |
 | `--brand` | TedCraft extra. Brand fills such as progress. Never text |
-| `--brand-foreground` | TedCraft extra. Brand-coloured text such as links |
+| `--brand-foreground` | TedCraft extra. Text on a `--brand` fill |
+| `--brand-text` | TedCraft extra. Brand-coloured text such as links |
 | `--highlight` | TedCraft extra. Rare highlights |
 | `--radius`, `--radius-button`, `--radius-field`, `--radius-card` | Corners |
 | `--font-sans`, `--font-mono` | Fonts |
@@ -45,7 +47,7 @@ Shape is a variable, so this is a one-line change in your global CSS:
 
 ## Use a shadcn theme
 
-Paste any shadcn theme (for example from tweakcn) into your global CSS. It sets the shared variables. Keep the TedCraft extras (`--brand`, `--brand-foreground`, `--highlight`, the radius, font and motion variables) from the Interflect theme, or set your own.
+Paste any shadcn theme (for example from tweakcn) into your global CSS. It sets the shared variables. Keep the TedCraft extras (`--brand`, `--brand-foreground`, `--brand-text`, `--highlight`, the radius, font and motion variables) from the Interflect theme, or set your own.
 
 ## Interflect
 
@@ -54,5 +56,10 @@ The default theme is Teddy's Interflect brand: ink and paper neutrals, a reflect
 ```bash
 npx shadcn@latest add @tedcraft/theme-interflect
 ```
+
+Two values go beyond the brand guide so components meet WCAG contrast:
+
+- `--ring` uses the teal text shade (#0F766E, 5.5:1) in light mode, because reflect teal is only 2.5:1 on white. Dark mode keeps reflect teal.
+- `--input` is #8A8A8A (3.4:1) for field and control borders. The brand's Line colour stays as `--border` for dividers.
 
 The source lives in `registry/themes/interflect.css` in the repo.
