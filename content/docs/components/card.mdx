@@ -1,0 +1,88 @@
+---
+title: Card
+description: A bordered container that groups related content and actions.
+---
+
+<ComponentPreview name="card-demo" />
+
+Card is a set of plain `<div>` parts with no UI SDK behaviour, so there's no beta API to pin.
+
+## Installation
+
+```bash
+npx shadcn@latest add @tedcraft/card
+```
+
+Or by URL:
+
+```bash
+npx shadcn@latest add https://ui.frontendted.co.za/r/card.json
+```
+
+## Usage
+
+```tsx
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+
+export function Example() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>
+          <h3>Invite your team</h3>
+        </CardTitle>
+        <CardDescription>They get access to every project.</CardDescription>
+        <CardAction>{/* a badge or a small button */}</CardAction>
+      </CardHeader>
+      <CardContent>{/* ... */}</CardContent>
+      <CardFooter>{/* actions */}</CardFooter>
+    </Card>
+  )
+}
+```
+
+Put a heading element inside `CardTitle` at the level that fits your page, so the card shows up in the page outline. Keep to one primary button per view, even when several cards sit side by side.
+
+## Examples
+
+### With progress
+
+<ComponentPreview name="card-simple" />
+
+## Parts
+
+| Part | Does |
+| --- | --- |
+| `Card` | The bordered container |
+| `CardHeader` | Title, description and an optional action in the top right |
+| `CardTitle` | Wraps the heading |
+| `CardDescription` | Supporting text in `muted-foreground` |
+| `CardAction` | A badge or small button beside the title |
+| `CardContent` | The body |
+| `CardFooter` | Actions. Add `border-t` to the footer, or `border-b` to the header, for a divider with matching spacing |
+
+Every part accepts the props of a `<div>`.
+
+## Styling
+
+| Attribute | On |
+| --- | --- |
+| `data-slot` | `card`, `card-header`, `card-title`, `card-description`, `card-action`, `card-content`, `card-footer` |
+
+Interflect keeps depth to one step, so cards use a `border` and no shadow. Add a shadow class yourself if your theme wants one.
+
+Tokens used: `card`, `card-foreground`, `border`, `muted-foreground`, `--radius-card`.
+
+## Accessibility
+
+- **Keyboard:** A card isn't interactive. Controls inside it keep their own keyboard behaviour.
+- **Focus:** Nothing in the card takes focus unless you put a control there. If the whole card should be a link, put the link on the title and stretch its hit area with an `after:absolute after:inset-0` pseudo element, rather than wrapping the card in a link, so screen readers don't read the whole card as the link name.
+- **ARIA:** None by default. Use a heading in `CardTitle` so people can jump between cards. For a list of cards, wrap them in a `<ul>` with each card in an `<li>`.

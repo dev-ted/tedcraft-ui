@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea",
+  "title": "Textarea",
+  "description": "A multi-line text field that can grow with its text. Behaviour from UI SDK (beta).",
+  "dependencies": [
+    "@ui-sdk/react@0.1.0-beta.24",
+    "@ui-sdk/core@0.1.0-beta.24"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/tedcraft/textarea/textarea.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Textarea as TextareaPrimitive } from \"@ui-sdk/react/textarea\"\n\nimport { cn } from \"@/lib/utils\"\n\n/*\n  Behaviour comes from UI SDK (@ui-sdk/react/textarea, beta). Pin the version:\n  the API may change before GA.\n  Styling only uses semantic tokens from the theme, so swapping the theme restyles it.\n*/\n\ntype ClassName<State> = string | ((state: State) => string | undefined) | undefined\n\nfunction withBase<State>(base: string, className: ClassName<State>) {\n  return typeof className === \"function\"\n    ? (state: State) => cn(base, className(state))\n    : cn(base, className)\n}\n\ntype TextareaProps = React.ComponentProps<typeof TextareaPrimitive>\n\nfunction Textarea({ className, ...props }: TextareaProps) {\n  return (\n    <TextareaPrimitive\n      className={withBase(\n        cn(\n          \"flex min-h-20 w-full min-w-0 rounded-field border border-input bg-background px-3 py-2 text-base text-foreground md:text-sm\",\n          \"field-sizing-content resize-y\",\n          \"placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground\",\n          \"transition-[border-color,box-shadow] duration-(--duration-fast) ease-out\",\n          \"outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring\",\n          \"aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive\",\n          \"data-disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:bg-muted\"\n        ),\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Textarea }\nexport type { TextareaProps }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

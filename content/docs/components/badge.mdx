@@ -1,0 +1,80 @@
+---
+title: Badge
+description: A small label for a status, a count or a plan name.
+---
+
+<ComponentPreview name="badge-demo" />
+
+Badge is a plain `<span>` with no UI SDK behaviour, so there's no beta API to pin.
+
+## Installation
+
+```bash
+npx shadcn@latest add @tedcraft/badge
+```
+
+Or by URL:
+
+```bash
+npx shadcn@latest add https://ui.frontendted.co.za/r/badge.json
+```
+
+## Usage
+
+```tsx
+import { Badge } from "@/components/ui/badge"
+
+export function Example() {
+  return <Badge variant="secondary">Draft</Badge>
+}
+```
+
+## Examples
+
+### Variants
+
+<ComponentPreview name="badge-variants" />
+
+- `default`, `secondary` and `outline` cover most labels.
+- `brand` uses the teal fill with ink text. Keep it for brand moments, since teal should stay rare.
+- `highlight` uses coral, for something like a "Pro" plan. **Use it at most once per screen.**
+- `success` and `warning` show their colour on a dot and keep the text in `foreground`. Interflect's green and amber are too light to read as text on the page.
+- `destructive` uses red text, which is 4.8:1 in light mode.
+
+### As a link
+
+Use `badgeVariants` on a link. Hover styles only apply to links.
+
+<ComponentPreview name="badge-link" />
+
+## Props
+
+<TypeTable
+  type={{
+    variant: {
+      type: '"default" | "secondary" | "outline" | "brand" | "highlight" | "success" | "warning" | "destructive"',
+      default: '"default"',
+      description: "Visual style.",
+    },
+  }}
+/>
+
+Badge also accepts every `<span>` prop.
+
+## Styling
+
+| Attribute | When |
+| --- | --- |
+| `data-slot="badge"` | Always |
+| `data-variant` | The variant name |
+
+Tokens used: `primary`, `secondary`, `border`, `accent`, `brand`, `brand-foreground`, `highlight`, `highlight-foreground`, `success`, `warning`, `destructive`, `ring`, `--radius-button`.
+
+`--highlight-foreground` is new in this release: the text colour on a coral fill. The Interflect theme sets it to ink.
+
+## Accessibility
+
+- **Keyboard:** A badge isn't interactive, so it isn't focusable. A badge link is reached with Tab and opened with Enter.
+- **Focus:** A badge link shows a 2px `--ring` with a 2px offset on keyboard focus.
+- **ARIA:** None needed. The text is the content, so screen readers read it in place. Don't rely on colour alone: "Live" and "Failed" say the status in words. For a count, add context, such as `aria-label="3 unread messages"`.
+- **Contrast:** Every variant's text is at least 4.5:1 in Interflect, light and dark.

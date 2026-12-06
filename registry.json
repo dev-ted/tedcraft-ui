@@ -34,6 +34,7 @@
           "color-brand-foreground": "var(--brand-foreground)",
           "color-brand-text": "var(--brand-text)",
           "color-highlight": "var(--highlight)",
+          "color-highlight-foreground": "var(--highlight-foreground)",
           "color-chart-1": "var(--chart-1)",
           "color-chart-2": "var(--chart-2)",
           "color-chart-3": "var(--chart-3)",
@@ -84,6 +85,7 @@
           "brand-foreground": "#171717",
           "brand-text": "#0f766e",
           "highlight": "#f25f5c",
+          "highlight-foreground": "#171717",
           "chart-1": "oklch(0.646 0.222 41.116)",
           "chart-2": "oklch(0.6 0.118 184.704)",
           "chart-3": "oklch(0.398 0.07 227.392)",
@@ -136,6 +138,7 @@
           "brand-foreground": "#0a0a0a",
           "brand-text": "#2dd4bf",
           "highlight": "#ff7a78",
+          "highlight-foreground": "#0a0a0a",
           "chart-1": "oklch(0.488 0.243 264.376)",
           "chart-2": "oklch(0.696 0.17 162.48)",
           "chart-3": "oklch(0.769 0.188 70.08)",
@@ -284,6 +287,96 @@
       "files": [
         {
           "path": "registry/tedcraft/switch/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A multi-line text field that can grow with its text. Behaviour from UI SDK (beta).",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/tedcraft/textarea/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Pick one option from a set, with arrow key navigation. Behaviour from UI SDK (beta).",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/tedcraft/radio-group/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A small label for status, counts or plan names.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/tedcraft/badge/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A bordered container with header, content and footer parts.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/tedcraft/card/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Shows how far a task has come, or that it's under way. Behaviour from UI SDK (beta).",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/tedcraft/progress/progress.tsx",
           "type": "registry:ui"
         }
       ]

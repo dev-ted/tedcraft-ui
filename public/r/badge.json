@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "title": "Badge",
+  "description": "A small label for status, counts or plan names.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/tedcraft/badge/badge.tsx",
+      "content": "import * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\n\n/*\n  A plain element, no UI SDK behaviour.\n  Styling only uses semantic tokens from the theme, so swapping the theme restyles it.\n  success and warning show their colour on a dot, not the text: those colours are too\n  light to read as text on the page.\n*/\nconst badgeVariants = cva(\n  [\n    \"inline-flex w-fit shrink-0 items-center justify-center gap-1.5 overflow-hidden whitespace-nowrap\",\n    \"rounded-button border px-2.5 py-0.5 text-xs leading-4 font-medium\",\n    \"transition-[color,background-color,border-color,box-shadow] duration-(--duration-fast) ease-out\",\n    \"outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background\",\n    \"[&>svg]:pointer-events-none [&>svg]:size-3 [&>svg]:shrink-0\",\n  ],\n  {\n    variants: {\n      variant: {\n        default: \"border-transparent bg-primary text-primary-foreground [a&]:hover:bg-primary/90\",\n        secondary: \"border-transparent bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/80\",\n        outline: \"border-border text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground\",\n        brand: \"border-transparent bg-brand text-brand-foreground [a&]:hover:bg-brand/90\",\n        highlight: \"border-transparent bg-highlight text-highlight-foreground [a&]:hover:bg-highlight/90\",\n        success: \"border-border text-foreground before:size-1.5 before:rounded-full before:bg-success\",\n        warning: \"border-border text-foreground before:size-1.5 before:rounded-full before:bg-warning\",\n        destructive: \"border-destructive/40 text-destructive [a&]:hover:bg-destructive/10\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n    },\n  }\n)\n\ntype BadgeProps = React.ComponentProps<\"span\"> & VariantProps<typeof badgeVariants>\n\nfunction Badge({ className, variant, ...props }: BadgeProps) {\n  return (\n    <span\n      data-slot=\"badge\"\n      data-variant={variant ?? \"default\"}\n      className={cn(badgeVariants({ variant }), className)}\n      {...props}\n    />\n  )\n}\n\nexport { Badge, badgeVariants }\nexport type { BadgeProps }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

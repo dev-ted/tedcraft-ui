@@ -1,0 +1,98 @@
+---
+title: Textarea
+description: A multi-line text field that can grow with what people type.
+---
+
+<ComponentPreview name="textarea-demo" />
+
+Behaviour comes from UI SDK's `Textarea` (`@ui-sdk/react/textarea`). It renders a native `<textarea>`, works inside a [Field](/docs/components/field), and can grow with its text or submit its form from the keyboard.
+
+<Callout title="Depends on a UI SDK beta API" type="warn">
+  This component uses `@ui-sdk/react/textarea` at `0.1.0-beta.24`. UI SDK marks Textarea as stable, but the package is in beta, so keep the pinned version.
+</Callout>
+
+## Installation
+
+```bash
+npx shadcn@latest add @tedcraft/textarea
+```
+
+Or by URL:
+
+```bash
+npx shadcn@latest add https://ui.frontendted.co.za/r/textarea.json
+```
+
+## Usage
+
+```tsx
+import { Field, FieldLabel } from "@/components/ui/field"
+import { Textarea } from "@/components/ui/textarea"
+
+export function Example() {
+  return (
+    <Field name="feedback">
+      <FieldLabel>Feedback</FieldLabel>
+      <Textarea />
+    </Field>
+  )
+}
+```
+
+## Examples
+
+### Grows with its text
+
+Set `autoResize`, and bound it with `min-h-*` and `max-h-*`. Past the maximum, the text scrolls.
+
+<ComponentPreview name="textarea-auto-resize" />
+
+### Character count
+
+Keep the text in state and show the count in the description. `maxLength` enforces the limit.
+
+<ComponentPreview name="textarea-count" />
+
+### Submit from the keyboard
+
+```tsx
+<Textarea submitShortcut="mod+enter" aria-label="Message" />
+```
+
+With `"mod+enter"`, Enter adds a new line and Command or Control+Enter submits the form. With `"enter"`, Enter submits and Shift+Enter adds a new line.
+
+## Props
+
+Textarea accepts every native `<textarea>` prop plus UI SDK's Textarea options.
+
+<TypeTable
+  type={{
+    value: { type: "string", description: "The value, for a controlled textarea." },
+    defaultValue: { type: "string", description: "The starting value. A form reset returns here." },
+    onValueChange: { type: "(value, details) => void", description: "Runs when the value changes. details.cancel() keeps the old value." },
+    autoResize: { type: "boolean", description: "Grows and shrinks with the text, between its min and max height." },
+    submitShortcut: { type: '"enter" | "mod+enter"', description: "Which keys submit the form. Without it, Enter always adds a new line." },
+    disabled: { type: "boolean", description: "Stops editing and leaves it out of the tab order and the form." },
+    readOnly: { type: "boolean", description: "Stops editing but keeps it focusable and submitted." },
+  }}
+/>
+
+## Styling
+
+| Attribute | When |
+| --- | --- |
+| `data-slot="textarea"` | Always |
+| `data-filled` | While there is text |
+| `data-disabled`, `data-readonly`, `data-required` | Matching prop, or its Field |
+| `aria-invalid` | When its field shows as invalid |
+
+It uses the same box as [Input](/docs/components/input), so the two line up in a form. The default minimum height is 80px.
+
+Tokens used: `input`, `background`, `foreground`, `muted`, `muted-foreground`, `ring`, `destructive`, `primary`, `--radius-field`, `--duration-fast`, `--ease-out`.
+
+## Accessibility
+
+- **Keyboard:** Standard text editing. Enter adds a new line unless you set `submitShortcut`. Tab leaves the textarea, so it never traps focus.
+- **Focus:** The border turns `--ring` with a matching 1px ring whenever it has focus (5.5:1 against the page in Interflect).
+- **ARIA:** Name it with a `FieldLabel` or an `aria-label`. A Field links the description and errors and sets `aria-invalid` when it shows an error. If you set `submitShortcut`, say so in the description, since the shortcut isn't visible.
+- **Text size:** 16px on small screens so iOS doesn't zoom in, 14px from `md`.
