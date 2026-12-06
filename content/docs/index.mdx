@@ -1,0 +1,27 @@
+---
+title: Introduction
+description: Accessible React components you copy into your project and own.
+---
+
+TedCraft UI is a component library in the style of shadcn/ui. You install components with the shadcn CLI, and the code lands in your project, so you can read it and change it.
+
+- **Behaviour** comes from [UI SDK](https://ui-sdk.dev) (`@ui-sdk/core` and `@ui-sdk/react`). It handles keyboard, focus and ARIA.
+- **Styling** is Tailwind CSS v4 and CSS variables, using shadcn's variable names.
+- **The default look** is the Interflect theme. It ships as its own item, so you can swap it or edit it.
+
+<Callout title="UI SDK is in beta">
+  UI SDK APIs may change before GA. TedCraft pins an exact version (currently `0.1.0-beta.24`) in every component that uses it. Keep that pin when you install.
+</Callout>
+
+## Not locked in
+
+Components only use semantic tokens such as `bg-primary`, `text-muted-foreground` and `rounded-button`. They never contain hex values, font names or fixed radii. Change the variables, or install a different theme, and every component follows. See [Theming](/docs/theming).
+
+## For agents
+
+Every page is also available as Markdown. Add `.md` to any docs URL, or read [/llms.txt](/llms.txt) for the index and [/llms-full.txt](/llms-full.txt) for everything in one file.
+
+<Cards>
+  <Card title="Installation" href="/docs/installation" />
+  <Card title="Button" href="/docs/components/button" />
+</Cards>

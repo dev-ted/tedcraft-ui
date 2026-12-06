@@ -1,0 +1,89 @@
+---
+title: Installation
+description: Add TedCraft UI to a React project that uses Tailwind CSS v4.
+---
+
+TedCraft UI works in any React 19 project that uses Tailwind CSS v4 and the shadcn CLI. The examples use Next.js.
+
+<Steps>
+
+<Step>
+
+### Set up shadcn
+
+If your project doesn't have a `components.json` yet, run:
+
+```bash
+npx shadcn@latest init
+```
+
+</Step>
+
+<Step>
+
+### Add the TedCraft registry
+
+Add the registry to `components.json` so you can install items by name:
+
+```json title="components.json"
+{
+  "registries": {
+    "@tedcraft": "https://ui.frontendted.co.za/r/{name}.json"
+  }
+}
+```
+
+</Step>
+
+<Step>
+
+### Install a theme
+
+Components read their colours, radii, fonts and motion from CSS variables. Install the default Interflect theme, or bring your own (see [Theming](/docs/theming)):
+
+```bash
+npx shadcn@latest add @tedcraft/theme-interflect
+```
+
+</Step>
+
+<Step>
+
+### Load the fonts
+
+Interflect uses Instrument Sans and JetBrains Mono. Load them in your root layout's `<head>`:
+
+```tsx title="app/layout.tsx"
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@100..800&display=swap"
+  />
+</head>
+```
+
+Using another theme or your own fonts? Skip this and set `--font-sans` and `--font-mono` instead.
+
+</Step>
+
+<Step>
+
+### Add components
+
+```bash
+npx shadcn@latest add @tedcraft/button
+```
+
+The file lands in `components/ui`. UI SDK is installed at a pinned beta version.
+
+</Step>
+
+</Steps>
+
+You can also install by URL without the registry entry:
+
+```bash
+npx shadcn@latest add https://ui.frontendted.co.za/r/button.json
+```
