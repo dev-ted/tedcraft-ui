@@ -1,0 +1,100 @@
+---
+title: Checkbox
+description: A choice someone can check or uncheck, on its own or as part of a group.
+---
+
+<ComponentPreview name="checkbox-demo" />
+
+Behaviour comes from UI SDK's `Checkbox` (`@ui-sdk/react/checkbox`). It renders a button with the `checkbox` role and a hidden native checkbox that takes part in forms. TedCraft's Checkbox includes the check and indeterminate icons, so you only render one element.
+
+<Callout title="Depends on a UI SDK beta API" type="warn">
+  This component uses `@ui-sdk/react/checkbox` at `0.1.0-beta.24`. UI SDK marks Checkbox as stable, but the package is in beta, so keep the pinned version.
+</Callout>
+
+## Installation
+
+```bash
+npx shadcn@latest add @tedcraft/checkbox
+```
+
+Or by URL:
+
+```bash
+npx shadcn@latest add https://ui.frontendted.co.za/r/checkbox.json
+```
+
+## Usage
+
+```tsx
+import { Checkbox } from "@/components/ui/checkbox"
+import { Field, FieldLabel } from "@/components/ui/field"
+
+export function Example() {
+  return (
+    <Field orientation="horizontal">
+      <Checkbox name="terms" required />
+      <FieldLabel>Accept terms and conditions</FieldLabel>
+    </Field>
+  )
+}
+```
+
+Use a checkbox for a choice that takes effect when the form is submitted. For a setting that applies straight away, use a [Switch](/docs/components/switch).
+
+## Examples
+
+### With a description
+
+<ComponentPreview name="checkbox-description" />
+
+### Group
+
+`CheckboxGroup` keeps one list of checked values and submits them under one `name`. A checkbox with `parent` checks or unchecks the whole group, and shows the indeterminate state when only some are checked. Name the group with a `FieldLegend`, `aria-label` or `aria-labelledby`.
+
+<ComponentPreview name="checkbox-group" />
+
+### Disabled
+
+<ComponentPreview name="checkbox-disabled" />
+
+## Props
+
+<TypeTable
+  type={{
+    checked: { type: 'boolean | "indeterminate"', description: "Whether it's checked, for a controlled checkbox." },
+    defaultChecked: { type: 'boolean | "indeterminate"', description: "Whether it's checked at first. A form reset returns here." },
+    onCheckedChange: {
+      type: "(checked, details) => void",
+      description: "Runs when it changes. details.reason says why, details.cancel() stops it.",
+    },
+    name: { type: "string", description: "The name it submits under." },
+    value: { type: "string", description: "What it submits while checked, and its value inside a CheckboxGroup." },
+    required: { type: "boolean", description: "Blocks form submission until it's checked." },
+    disabled: { type: "boolean", description: "Can't be focused or changed, and isn't submitted." },
+    readOnly: { type: "boolean", description: "Stays focusable and submitted, but can't be changed." },
+    parent: { type: "boolean", description: "Inside a CheckboxGroup, checks or unchecks every checkbox in it." },
+  }}
+/>
+
+`CheckboxGroup` takes `value`, `defaultValue`, `onValueChange`, `name`, `required`, `disabled` and `readOnly`, which work the same way for the whole group.
+
+## Styling
+
+| Attribute | When |
+| --- | --- |
+| `data-slot="checkbox"` | Always (`checkbox-indicator` on the icon, `checkbox-group` on the group) |
+| `data-checked` / `data-unchecked` | Checked state |
+| `data-indeterminate` | Partly checked |
+| `data-disabled`, `data-readonly`, `data-required` | Matching prop, or a disabled group or field set |
+
+The checked fill is `primary`, not `brand`. A checked state has to stand out at 3:1 against the page, and Interflect's light teal fill is 2.5:1, so it would fail. The corner radius is 40% of `--radius-field`, so a theme with square fields gets square checkboxes.
+
+Tokens used: `input`, `background`, `primary`, `primary-foreground`, `ring`, `destructive`, `--radius-field`, `--duration-fast`, `--ease-out`.
+
+## Accessibility
+
+- **Keyboard:** Tab moves to the checkbox. Space checks or unchecks it, and checks an indeterminate one. Enter submits the form.
+- **Focus:** A 2px `--ring` with a 2px offset shows on keyboard focus only. A disabled checkbox leaves the tab order; a read-only one stays in it.
+- **ARIA:** `role="checkbox"` with `aria-checked` set to `true`, `false` or `mixed`. Name it with a `FieldLabel`, a wrapping `Label`, or `aria-label`. Inside a Field it gets the description through `aria-describedby` and `aria-invalid` when the field shows an error.
+- **Target size:** The box is 18px. Pressing the label also toggles it, so always pair it with a visible label.
+- **Motion:** The check fades and scales in over `--duration-fast`, and turns off when the user prefers reduced motion.

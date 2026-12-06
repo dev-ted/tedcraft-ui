@@ -1,0 +1,123 @@
+---
+title: Input
+description: A text field for short values, with optional text around it and a clear button.
+---
+
+<ComponentPreview name="input-demo" />
+
+Behaviour comes from UI SDK's `Input` (`@ui-sdk/react/input`). It renders a native `<input>`, so autocomplete, selection and form submission work as usual. Inside a [Field](/docs/components/field) it picks up its label, description and errors.
+
+<Callout title="Depends on a UI SDK beta API" type="warn">
+  This component uses `@ui-sdk/react/input` at `0.1.0-beta.24`. UI SDK marks Input as stable, but the package is in beta, so keep the pinned version.
+</Callout>
+
+## Installation
+
+```bash
+npx shadcn@latest add @tedcraft/input
+```
+
+Or by URL:
+
+```bash
+npx shadcn@latest add https://ui.frontendted.co.za/r/input.json
+```
+
+## Usage
+
+```tsx
+import { Input } from "@/components/ui/input"
+
+export function Example() {
+  return <Input type="email" aria-label="Email" placeholder="you@example.com" />
+}
+```
+
+Give every input a visible label. Use a [Field](/docs/components/field) for that, or an `aria-label` when the purpose is clear from the layout, like a search box.
+
+## Examples
+
+### With a field
+
+<ComponentPreview name="input-field" />
+
+```tsx
+<Field name="username">
+  <FieldLabel>Username</FieldLabel>
+  <Input autoComplete="username" />
+  <FieldDescription>This is your public name.</FieldDescription>
+</Field>
+```
+
+### Group, addon and clear button
+
+`InputGroup` draws one box around the input and anything beside it. `InputAddon` holds text such as `https://` or a unit, and an icon can go in directly. Pressing either focuses the input. `InputClear` shows only while there is text, empties it, and returns focus to the input. Escape clears a filled input too.
+
+<ComponentPreview name="input-group" />
+
+```tsx
+<InputGroup>
+  <SearchIcon aria-hidden="true" />
+  <Input type="search" aria-label="Search components" />
+  <InputClear aria-label="Clear search" />
+</InputGroup>
+```
+
+### Disabled and read only
+
+A disabled input can't be focused and isn't submitted. A read-only input can still be focused, selected and submitted, and gets a muted background.
+
+<ComponentPreview name="input-disabled" />
+
+### Controlled
+
+```tsx
+const [name, setName] = React.useState("")
+
+<Input value={name} onValueChange={(value) => setName(value)} aria-label="Name" />
+```
+
+`onValueChange` also gets `details.reason` (`input-change`, `clear-press`, `reset` or `imperative`) and `details.cancel()` to reject a change, which is handy for filtering what people type.
+
+## Props
+
+Input accepts every native `<input>` prop plus UI SDK's Input options.
+
+<TypeTable
+  type={{
+    value: { type: "string", description: "The value, for a controlled input." },
+    defaultValue: { type: "string", description: "The starting value. A form reset returns here." },
+    onValueChange: {
+      type: "(value, details) => void",
+      description: "Runs when the value changes. details.reason says why, details.cancel() keeps the old value.",
+    },
+    controller: { type: "InputController", description: "Read and write the value from anywhere. Create one with createInputController()." },
+    disabled: { type: "boolean", description: "Stops editing and leaves the input out of the tab order and the form." },
+    readOnly: { type: "boolean", description: "Stops editing but keeps the input focusable and submitted." },
+  }}
+/>
+
+`InputGroup` and `InputAddon` take the props of a `<div>` and a `<span>`. `InputClear` takes `<button>` props and shows an X icon unless you pass children.
+
+## Styling
+
+| Attribute | On | When |
+| --- | --- | --- |
+| `data-slot="input"` | Input | Always |
+| `data-slot="input-group"` | InputGroup | Always |
+| `data-slot="input-addon"` | InputAddon | Always |
+| `data-slot="input-clear"` | InputClear | Always |
+| `data-filled` | All UI SDK parts | While there is text |
+| `data-disabled` | All UI SDK parts | When disabled |
+| `data-readonly` | All UI SDK parts | When read only |
+| `aria-invalid` | Input | When its field shows as invalid |
+
+Tokens used: `input`, `background`, `foreground`, `muted`, `muted-foreground`, `ring`, `destructive`, `accent`, `primary`, `--radius-field`, `--radius-button`, `--duration-fast`, `--ease-out`.
+
+## Accessibility
+
+- **Keyboard:** Standard text editing. Tab moves in and out. Escape clears a filled input that has an `InputClear`, and a dialog around it only closes on the next Escape.
+- **Focus:** The border turns `--ring` with a matching 1px ring (2px in total, 5.5:1 against the page in Interflect) whenever the input has focus. In a group, the ring goes around the whole group, and the clear button gets its own ring when it has keyboard focus. After clearing, focus returns to the input.
+- **ARIA:** Name the input with a `FieldLabel` or an `aria-label`. A Field links the description and errors through `aria-describedby` and sets `aria-invalid` once it shows an error. `InputClear` defaults to `aria-label="Clear"`; give it a specific name such as "Clear search". Icons inside a group need `aria-hidden="true"`.
+- **Contrast:** The `--input` border is 3.4:1 against the page, so the field edge is visible. Placeholder text uses `muted-foreground` (4.7:1), but don't use a placeholder in place of a label.
+- **Text size:** The input text is 16px on small screens so iOS doesn't zoom in on focus, and 14px from the `md` breakpoint.

@@ -1,0 +1,74 @@
+---
+title: Label
+description: Names any control and passes a press on to it.
+---
+
+<ComponentPreview name="label-demo" />
+
+Behaviour comes from UI SDK's `Label` (`@ui-sdk/react/label`). It renders a native `<label>`. Unlike a plain label, it can also name controls that aren't native inputs, such as a radio group or a slider, and a press on it checks, toggles or focuses the control.
+
+<Callout title="Depends on an experimental UI SDK API" type="warn">
+  UI SDK marks `Label` as **experimental** in `0.1.0-beta.24`, so it is the most likely part of this release to change. Keep the pinned version. In forms, prefer `FieldLabel` from [Field](/docs/components/field), which is stable.
+</Callout>
+
+## Installation
+
+```bash
+npx shadcn@latest add @tedcraft/label
+```
+
+Or by URL:
+
+```bash
+npx shadcn@latest add https://ui.frontendted.co.za/r/label.json
+```
+
+## Usage
+
+Wrap the control, or point `htmlFor` at its `id`.
+
+```tsx
+import { Label } from "@/components/ui/label"
+
+export function Example() {
+  return (
+    <Label>
+      <Checkbox />
+      Accept terms and conditions
+    </Label>
+  )
+}
+```
+
+## Examples
+
+### Pointing at a control
+
+<ComponentPreview name="label-html-for" />
+
+```tsx
+<Switch id="product-updates" />
+<Label htmlFor="product-updates">Email me product updates</Label>
+```
+
+## When to use Label or FieldLabel
+
+- Use `FieldLabel` inside a `Field`. It also links the description and errors to the control.
+- Use `Label` for a quick label outside a field, such as each option in a checkbox group.
+
+## Styling
+
+| Attribute | When |
+| --- | --- |
+| `data-slot="label"` | Always |
+
+A label that wraps a disabled control dims itself. Double clicking a label doesn't select its text, so you don't need `select-none`.
+
+Tokens used: `foreground`.
+
+## Accessibility
+
+- **Keyboard:** A label isn't focusable. Its control keeps its own keyboard behaviour.
+- **Focus:** Pressing the label moves focus to the control, or to the checked radio in a group. A press on a disabled control does nothing.
+- **ARIA:** Native inputs are named through `for`. Other controls are named through `aria-labelledby`, unless they already have an `aria-label` or `aria-labelledby`, which win.
+- **Target size:** Pressing the label text works like pressing the control, so checkboxes and switches get a much larger target.
