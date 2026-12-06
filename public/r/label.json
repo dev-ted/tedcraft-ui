@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "label",
+  "title": "Label",
+  "description": "Names any control and passes a press on to it. Behaviour from UI SDK (experimental).",
+  "dependencies": [
+    "@ui-sdk/react@0.1.0-beta.24",
+    "@ui-sdk/core@0.1.0-beta.24"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/tedcraft/label/label.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Label as LabelPrimitive } from \"@ui-sdk/react/label\"\n\nimport { cn } from \"@/lib/utils\"\n\n/*\n  Behaviour comes from UI SDK (@ui-sdk/react/label). UI SDK marks Label as\n  experimental in 0.1.0-beta.24, so its API is the most likely to change. Pin the version.\n  Inside a Field, use FieldLabel instead (stable).\n  Styling only uses semantic tokens from the theme, so swapping the theme restyles it.\n*/\n\ntype LabelProps = React.ComponentProps<typeof LabelPrimitive>\n\nfunction Label({ className, ...props }: LabelProps) {\n  return (\n    <LabelPrimitive\n      className={cn(\n        \"inline-flex items-center gap-2 text-sm leading-5 font-medium text-foreground\",\n        \"has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Label }\nexport type { LabelProps }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

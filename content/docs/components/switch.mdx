@@ -1,0 +1,90 @@
+---
+title: Switch
+description: Turns a setting on or off straight away.
+---
+
+<ComponentPreview name="switch-demo" />
+
+Behaviour comes from UI SDK's `Switch` (`@ui-sdk/react/switch`). It renders a button with the `switch` role and a hidden native checkbox that takes part in forms. TedCraft's Switch includes the thumb, so you only render one element.
+
+<Callout title="Depends on a UI SDK beta API" type="warn">
+  This component uses `@ui-sdk/react/switch` at `0.1.0-beta.24`. UI SDK marks Switch as stable, but the package is in beta, so keep the pinned version.
+</Callout>
+
+## Installation
+
+```bash
+npx shadcn@latest add @tedcraft/switch
+```
+
+Or by URL:
+
+```bash
+npx shadcn@latest add https://ui.frontendted.co.za/r/switch.json
+```
+
+## Usage
+
+```tsx
+import { Field, FieldLabel } from "@/components/ui/field"
+import { Switch } from "@/components/ui/switch"
+
+export function Example() {
+  return (
+    <Field orientation="horizontal">
+      <Switch name="reduce-motion" />
+      <FieldLabel>Reduce motion</FieldLabel>
+    </Field>
+  )
+}
+```
+
+Use a switch for a setting that applies as soon as it changes. Keep the label the same in both states: it says what the setting is, and the switch shows whether it's on. For a choice that waits for a submit button, use a [Checkbox](/docs/components/checkbox).
+
+## Examples
+
+### Settings row
+
+<ComponentPreview name="switch-description" />
+
+### Disabled
+
+<ComponentPreview name="switch-disabled" />
+
+## Props
+
+<TypeTable
+  type={{
+    checked: { type: "boolean", description: "Whether it's on, for a controlled switch." },
+    defaultChecked: { type: "boolean", description: "Whether it's on at first. A form reset returns here." },
+    onCheckedChange: {
+      type: "(checked, details) => void",
+      description: "Runs when it changes. details.reason says why, details.cancel() stops it.",
+    },
+    name: { type: "string", description: "The name it submits under." },
+    value: { type: "string", description: "What it submits while on." },
+    disabled: { type: "boolean", description: "Can't be focused or changed, and isn't submitted." },
+    readOnly: { type: "boolean", description: "Stays focusable and submitted, but can't be changed." },
+  }}
+/>
+
+## Styling
+
+| Attribute | When |
+| --- | --- |
+| `data-slot="switch"` | Always (`switch-thumb` on the thumb) |
+| `data-checked` / `data-unchecked` | On or off |
+| `data-disabled`, `data-readonly`, `data-required` | Matching prop, or a disabled field set |
+| `data-invalid` | While its Field shows as invalid (switch only, not the thumb) |
+
+The track is `input` when off and `primary` when on, so both states are at least 3:1 against the page. Interflect's light teal fill is 2.5:1, so it isn't used here. The thumb slides the other way in right-to-left layouts.
+
+Tokens used: `input`, `primary`, `background`, `ring`, `destructive`, `--radius-button`, `--duration-fast`, `--duration-base`, `--ease-out`.
+
+## Accessibility
+
+- **Keyboard:** Tab moves to the switch. Space turns it on or off. Enter submits the form and never toggles it.
+- **Focus:** A 2px `--ring` with a 2px offset shows on keyboard focus only. A disabled switch leaves the tab order.
+- **ARIA:** `role="switch"` with `aria-checked`. Name it with a `FieldLabel`, a `Label` or `aria-label`. Inside a Field it gets the description through `aria-describedby`.
+- **Target size:** The track is 40 by 24px, and pressing the label toggles it too.
+- **Motion:** The thumb slides over `--duration-base` (200ms), and the transition turns off when the user prefers reduced motion.

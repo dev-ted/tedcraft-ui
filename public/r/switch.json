@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "title": "Switch",
+  "description": "Turns a setting on or off. Behaviour from UI SDK (beta).",
+  "dependencies": [
+    "@ui-sdk/react@0.1.0-beta.24",
+    "@ui-sdk/core@0.1.0-beta.24"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/tedcraft/switch/switch.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Switch as SwitchPrimitive, SwitchThumb } from \"@ui-sdk/react/switch\"\n\nimport { cn } from \"@/lib/utils\"\n\n/*\n  Behaviour comes from UI SDK (@ui-sdk/react/switch, beta). Pin the version:\n  the API may change before GA.\n  Styling only uses semantic tokens from the theme, so swapping the theme restyles it.\n  The track is input when off and primary when on, so both states keep 3:1 against\n  the page. A light teal track wouldn't.\n*/\n\ntype ClassName<State> = string | ((state: State) => string | undefined) | undefined\n\nfunction withBase<State>(base: string, className: ClassName<State>) {\n  return typeof className === \"function\"\n    ? (state: State) => cn(base, className(state))\n    : cn(base, className)\n}\n\ntype SwitchProps = React.ComponentProps<typeof SwitchPrimitive>\n\nfunction Switch({ className, ...props }: SwitchProps) {\n  return (\n    <SwitchPrimitive\n      className={withBase(\n        cn(\n          \"peer inline-flex h-6 w-10 shrink-0 items-center rounded-button border-2 border-transparent bg-input\",\n          \"transition-[background-color,border-color,box-shadow] duration-(--duration-fast) ease-out\",\n          \"outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background\",\n          \"data-checked:bg-primary\",\n          \"aria-invalid:border-destructive\",\n          \"data-disabled:cursor-not-allowed data-disabled:opacity-50\"\n        ),\n        className\n      )}\n      {...props}\n    >\n      <SwitchThumb\n        className={cn(\n          \"pointer-events-none block size-5 rounded-button bg-background\",\n          \"translate-x-0 transition-[translate] duration-(--duration-base) ease-out\",\n          \"data-checked:translate-x-4 rtl:data-checked:-translate-x-4\"\n        )}\n      />\n    </SwitchPrimitive>\n  )\n}\n\nexport { Switch }\nexport type { SwitchProps }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

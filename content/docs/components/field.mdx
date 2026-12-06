@@ -1,0 +1,145 @@
+---
+title: Field
+description: Connects a control to its label, description and validation errors, and groups related fields.
+---
+
+<ComponentPreview name="field-demo" />
+
+Behaviour comes from UI SDK's Field (`@ui-sdk/react/field`). It wires up `id`, `for` and `aria-describedby` for you, shows native validation errors in the page after a submit attempt, and moves focus to the first invalid control. It works with [Input](/docs/components/input), [Checkbox](/docs/components/checkbox), [Switch](/docs/components/switch) and other UI SDK controls.
+
+<Callout title="Depends on a UI SDK beta API" type="warn">
+  This component uses `@ui-sdk/react/field` at `0.1.0-beta.24`. UI SDK marks Field as stable, but the package is in beta, so keep the pinned version.
+</Callout>
+
+## Installation
+
+```bash
+npx shadcn@latest add @tedcraft/field
+```
+
+Or by URL:
+
+```bash
+npx shadcn@latest add https://ui.frontendted.co.za/r/field.json
+```
+
+## Usage
+
+```tsx
+import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+
+export function UsernameField() {
+  return (
+    <Field name="username">
+      <FieldLabel>Username</FieldLabel>
+      <Input autoComplete="username" required />
+      <FieldDescription>This is your public name.</FieldDescription>
+      <FieldError />
+    </Field>
+  )
+}
+```
+
+## Examples
+
+### Validation
+
+Use native constraints such as `required`, `type="email"` and `pattern`. Errors show after the first submit attempt and update as the value changes. An empty `FieldError` shows the browser's message. Use `match` for your own wording.
+
+<ComponentPreview name="field-validation" />
+
+```tsx
+<Field name="email">
+  <FieldLabel>Email</FieldLabel>
+  <Input type="email" required />
+  <FieldError match="valueMissing">Enter your email address.</FieldError>
+  <FieldError match="typeMismatch">Enter an email address like you@example.com.</FieldError>
+</Field>
+```
+
+For an error from your server or a form library, pass `invalid` and a `FieldError` with `match`:
+
+```tsx
+<Field name="email" invalid={serverError ? true : undefined}>
+  <FieldLabel>Email</FieldLabel>
+  <Input type="email" />
+  {serverError && <FieldError match>{serverError}</FieldError>}
+</Field>
+```
+
+### Field set
+
+`FieldSet` is a native `<fieldset>` and `FieldLegend` a native `<legend>`, so the group is named, and can be disabled, before scripts run. Keep the legend first. `FieldGroup` stacks fields with even spacing.
+
+<ComponentPreview name="field-fieldset" />
+
+### Horizontal
+
+Set `orientation="horizontal"` to put a checkbox or switch beside its label. Wrap the label and description in `FieldContent` to stack them. See [Checkbox](/docs/components/checkbox) and [Switch](/docs/components/switch).
+
+```tsx
+<Field orientation="horizontal">
+  <Checkbox name="digest" />
+  <FieldContent>
+    <FieldLabel>Weekly digest</FieldLabel>
+    <FieldDescription>A short summary every Monday.</FieldDescription>
+  </FieldContent>
+</Field>
+```
+
+### Your own control
+
+`FieldControl` connects a control that UI SDK doesn't ship, like a native `<select>`. `useFieldControl()` lets a component of your own join the field. Both are re-exported from this file.
+
+```tsx
+<Field name="department">
+  <FieldLabel>Department</FieldLabel>
+  <FieldControl render={<select />}>
+    <option value="design">Design</option>
+    <option value="engineering">Engineering</option>
+  </FieldControl>
+</Field>
+```
+
+## Props
+
+<TypeTable
+  type={{
+    name: { type: "string", description: "The name the control submits under, when it doesn't set its own." },
+    disabled: { type: "boolean", description: "Disables the control and marks every part with data-disabled." },
+    invalid: {
+      type: "boolean",
+      description: "Set by your code. true shows errors now, false hides them. Leave it out to use the browser's validation.",
+    },
+    orientation: {
+      type: '"vertical" | "horizontal"',
+      default: '"vertical"',
+      description: "TedCraft extra. Stack the parts, or put a checkbox or switch beside its label.",
+    },
+  }}
+/>
+
+`FieldError` takes `match`: `true` always shows it, a validity key such as `"valueMissing"` shows it only for that problem, and leaving it out shows it for any problem. `FieldSet` takes `disabled`. Every part takes `className` as a string or a function of the field's state.
+
+## Styling
+
+| Attribute | On | When |
+| --- | --- | --- |
+| `data-slot` | Every part | `field`, `field-label`, `field-description`, `field-error`, `field-set`, `field-legend`, `field-group`, `field-content` |
+| `data-orientation` | Field | `vertical` or `horizontal` |
+| `data-invalid` | Field parts | While the field shows as invalid |
+| `data-disabled` | Field and field set parts | When disabled, by the field or a field set |
+| `data-required` | Field parts | When the control is required |
+
+To mark required fields, style `data-required` on the label, for example `data-required:after:content-['*']`, and say what the mark means near the top of the form.
+
+Tokens used: `foreground`, `muted-foreground`, `destructive`, `brand-text` (links in descriptions).
+
+## Accessibility
+
+- **Keyboard:** Field adds no keys. Tab moves between controls as usual, and the legend of a field set isn't focusable.
+- **Focus:** Pressing the label focuses the control, or toggles a checkbox or switch. On a failed submit, focus moves to the first invalid control.
+- **ARIA:** The label names the control. The description and any visible error are linked with `aria-describedby`, and the control gets `aria-invalid` while the field shows an error. A field set is named by its legend, and a `FieldDescription` directly inside it describes the whole set.
+- **Errors:** Error text is `destructive` (4.8:1 in light mode) and the label turns the same colour, so the error doesn't rely on colour alone: the message is always text. Write errors that say how to fix the problem.
+- **Disabled:** A disabled field set disables everything inside it and leaves the values out of the form.
